@@ -117,8 +117,8 @@ cd frontend && npm run test:e2e               # UI flow in Chrome with a mocked 
    (bulk-bought, pick & place; linked from Confluence "PCB Ordering & Requirements") and/or on the user's own list
    (one per line: MPN, DigiKey part number or DigiKey link; saved in the browser) are marked "From ELL stock": no DigiKey lookup, out of the cart,
    with an "Order from DigiKey anyway" button. Partial sheet entries match by prefix (`LMR38020` -> `LMR38020SDDAR`).
-   The sheet is read hourly with the `bom-sheet-reader` service account (project `cev-tern`), which can see only that
-   sheet. Key: Render secret file `google-sa.json` (`/etc/secrets/google-sa.json`); locally
+   The sheet is read hourly with the `bom-sheet-reader@cev-tools` service account (team Google account, project
+   `cev-tools`, since 2026-11-14), which can see only that sheet. Key: Render secret file `google-sa.json` (`/etc/secrets/google-sa.json`); locally
    `backend/.runtime/google-sa.json`; or `GOOGLE_SA_FILE`. Other sheet: `STANDARD_PARTS_SHEET_ID`. If the sheet
    can't be read, the UI says so and every line is looked up on DigiKey as usual.
 8. **Cart lock:** the cart CSV can't be downloaded until every line is ordered or explicitly skipped. It is the only
